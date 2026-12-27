@@ -1,13 +1,14 @@
 """
-Read the raw CSV files.
+Read the CSV files: the raw recordings and the prepared sets.
 
-The raw files are only read, never modified.
+The files are only read, never modified.
 """
 
 import numpy as np     # math on columns
 import pandas as pd    # tables
 
-from config import DATA_FOLDER, PUNCH_NAMES, ROWS_PER_SECOND, SENSOR_COLUMNS
+from config import (DATA_FOLDER, PROCESSED_FOLDER, PUNCH_NAMES,
+                    ROWS_PER_SECOND, SENSOR_COLUMNS)
 
 
 def show_first_lines():
@@ -36,3 +37,11 @@ def load_data():
         tables.append(table)
 
     return pd.concat(tables, ignore_index=True)
+
+
+def load_set(set_name):
+    """Load a prepared set and separate the features from the answers."""
+    table = pd.read_csv(PROCESSED_FOLDER / f"{set_name}.csv")
+    x = table.drop(columns=["punch", "start_s"])   # the 24 features
+    y = table["punch"]                             # the target
+    return x, y

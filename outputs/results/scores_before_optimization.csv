@@ -1,0 +1,4 @@
+model,train_accuracy,validation_accuracy,train_f1,validation_f1
+baseline,0.184,0.184,0.052,0.052
+knn,0.963,0.822,0.962,0.81
+random_forest,1.0,0.707,1.0,0.654

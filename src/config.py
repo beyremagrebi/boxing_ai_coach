@@ -13,6 +13,8 @@ PROJECT_FOLDER = Path(__file__).parent.parent   # the folder that contains src
 DATA_FOLDER = PROJECT_FOLDER / "data" / "raw"
 PROCESSED_FOLDER = PROJECT_FOLDER / "data" / "processed"
 FIGURE_FOLDER = PROJECT_FOLDER / "outputs" / "figures"
+RESULTS_FOLDER = PROJECT_FOLDER / "outputs" / "results"
+MODEL_FOLDER = PROJECT_FOLDER / "models"
 
 
 # ---------- Data ----------
@@ -40,6 +42,11 @@ WINDOW_SIZE = 160        # 160 rows = 0.8 seconds (length used in the paper)
 CALM_WINDOW_LIMIT = 300  # a window that never reaches 300 deg/s has no punch
 TRAIN_PART = 0.70        # first 70% of each recording
 VALIDATION_PART = 0.15   # next 15% (the last 15% is the test set)
+
+
+# ---------- Models ----------
+
+RANDOM_STATE = 42        # fixed number, so we get the same results every time
 
 
 # ---------- Graphs ----------
