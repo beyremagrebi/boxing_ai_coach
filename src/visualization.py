@@ -4,9 +4,10 @@ Draw the graphs and save them as images in outputs/figures.
 
 import matplotlib.pyplot as plt    # graphs
 import seaborn as sns              # statistical graphs
+from sklearn.metrics import confusion_matrix
 
 from config import (BLUE, CALM_WINDOW_LIMIT, FIGURE_FOLDER, GYRO_COLUMNS,
-                    PUNCH_NAMES, SENSOR_COLUMNS)
+                    ORANGE, PUNCH_NAMES, SENSOR_COLUMNS)
 
 
 def set_graph_style():
@@ -44,7 +45,7 @@ def plot_signal(data):
     """Graph 2: 4 seconds of the Rear_jab recording."""
     example = data[(data["punch"] == "Rear_jab")
                    & (data["time_s"] >= 1) & (data["time_s"] < 5)]
-    axis_colors = {"x": BLUE, "y": "#f47230", "z": "#00b894"}
+    axis_colors = {"x": BLUE, "y": ORANGE, "z": "#00b894"}
 
     fig, axes = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
     for axis_name, color in axis_colors.items():
@@ -147,3 +148,45 @@ def plot_window_strength(windows):
     save_figure("7_window_strength.png")
     print("Observation: there are two groups, calm windows on the left and")
     print("punches on the right. The limit is in the low area between them.")
+
+
+def plot_train_validation(scores):
+    """Graph 8: training and validation accuracy of each model."""
+    # melt() puts the two accuracy columns one under the other for Seaborn
+    long_table = scores.rename(columns={"train_accuracy": "training",
+                                        "validation_accuracy": "validation"})
+    long_table = long_table.melt(id_vars="model",
+                                 value_vars=["training", "validation"],
+                                 var_name="set", value_name="accuracy")
+
+    plt.figure(figsize=(8, 4.5))
+    ax = sns.barplot(data=long_table, x="model", y="accuracy", hue="set",
+                     palette=[BLUE, ORANGE])
+    for bars in ax.containers:
+        ax.bar_label(bars, fmt="{:.2f}", padding=3)
+    plt.title("Accuracy on training and validation data")
+    plt.xlabel("Model")
+    plt.ylabel("Accuracy")
+    plt.ylim(0, 1.1)
+    plt.legend(title="Data", loc="upper left", bbox_to_anchor=(1, 1))
+    save_figure("8_train_validation.png")
+    print("Observation: Random Forest is perfect on the training data but much")
+    print("weaker on validation data. This gap is a sign of overfitting.")
+
+
+def plot_confusion_matrices(y, all_predictions):
+    """Graph 9: real punches (rows) and predicted punches (columns)."""
+    fig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)
+    for ax, (name, predictions) in zip(axes, all_predictions.items()):
+        matrix = confusion_matrix(y, predictions, labels=PUNCH_NAMES)
+        sns.heatmap(matrix, annot=True, fmt="d", cmap="Blues", cbar=False,
+                    xticklabels=PUNCH_NAMES, yticklabels=PUNCH_NAMES, ax=ax)
+        ax.set_title(name)
+        ax.set_xlabel("Predicted punch")
+        ax.tick_params(axis="x", rotation=45)
+    axes[0].set_ylabel("Real punch")
+    plt.suptitle("Confusion matrices on the validation set")
+    save_figure("9_confusion_matrices.png")
+    print("Observation: the diagonal shows the correct answers. Both models")
+    print("recognize only 11 of the 29 Rear_hook windows. KNN often calls them")
+    print("Lead_hook. Random Forest also misses most Lead_jab windows.")

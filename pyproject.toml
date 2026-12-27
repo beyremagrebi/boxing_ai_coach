@@ -16,6 +16,7 @@ dependencies = [
 eda = "eda:main"
 preprocess = "preprocessing:main"
 train = "train:main"
+evaluate = "evaluate:main"
 
 [tool.poetry]
 # Our Python files are in the src folder

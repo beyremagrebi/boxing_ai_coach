@@ -52,3 +52,4 @@ RANDOM_STATE = 42        # fixed number, so we get the same results every time
 # ---------- Graphs ----------
 
 BLUE = "#257de0"         # main color of the graphs
+ORANGE = "#f47230"       # second color, to compare two things
