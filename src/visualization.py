@@ -1,12 +1,12 @@
 """
-Draw the six graphs and save them as images in outputs/figures.
+Draw the graphs and save them as images in outputs/figures.
 """
 
 import matplotlib.pyplot as plt    # graphs
 import seaborn as sns              # statistical graphs
 
-from config import (BLUE, FIGURE_FOLDER, GYRO_COLUMNS, PUNCH_NAMES,
-                    SENSOR_COLUMNS)
+from config import (BLUE, CALM_WINDOW_LIMIT, FIGURE_FOLDER, GYRO_COLUMNS,
+                    PUNCH_NAMES, SENSOR_COLUMNS)
 
 
 def set_graph_style():
@@ -132,3 +132,18 @@ def plot_orientation(data):
     print("boxer or the sensor probably changed, but the files do not confirm")
     print("it. Lead_hook also changes strongly. The model could learn the")
     print("sensor position instead of the punch, so we must split carefully.")
+
+
+def plot_window_strength(windows):
+    """Graph 7: fastest rotation inside each window (used in Step 3)."""
+    plt.figure(figsize=(9, 4.5))
+    plt.hist(windows["max_rotation"], bins=range(0, 2150, 50), color=BLUE)
+    plt.axvline(CALM_WINDOW_LIMIT, color="black", linestyle="--",
+                label=f"Limit: {CALM_WINDOW_LIMIT} deg/s")
+    plt.title("Fastest rotation inside each 0.8 s window")
+    plt.xlabel("Maximum total rotation speed (deg/s)")
+    plt.ylabel("Number of windows")
+    plt.legend()
+    save_figure("7_window_strength.png")
+    print("Observation: there are two groups, calm windows on the left and")
+    print("punches on the right. The limit is in the low area between them.")

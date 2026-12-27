@@ -14,6 +14,7 @@ dependencies = [
 [project.scripts]
 # command = "file:function"
 eda = "eda:main"
+preprocess = "preprocessing:main"
 
 [tool.poetry]
 # Our Python files are in the src folder
