@@ -1,0 +1,20 @@
+[project]
+name = "boxing-ai"
+version = "0.1.0"
+description = "Boxing technique classification using machine learning"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "pandas (>=3.1,<4.0)",
+    "numpy (>=2.5,<3.0)",
+    "matplotlib (>=3.11,<4.0)",
+    "seaborn (>=0.13,<0.14)",
+    "scikit-learn (>=1.10,<2.0)",
+]
+
+[project.scripts]
+# command = "file:function"
+eda = "eda:main"
+
+[tool.poetry]
+# Our Python files are in the src folder
+packages = [{ include = "*.py", from = "src" }]
