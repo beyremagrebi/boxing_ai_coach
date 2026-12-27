@@ -190,3 +190,25 @@ def plot_confusion_matrices(y, all_predictions):
     print("Observation: the diagonal shows the correct answers. Both models")
     print("recognize only 11 of the 29 Rear_hook windows. KNN often calls them")
     print("Lead_hook. Random Forest also misses most Lead_jab windows.")
+
+
+def plot_before_after(punch_scores):
+    """Graph 10: F1-score of each punch before and after the change."""
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5.5), sharey=True)
+    for ax, name in zip(axes, ["knn", "random_forest"]):
+        one_model = punch_scores[punch_scores["model"] == name]
+        sns.barplot(data=one_model, x="punch", y="f1", hue="version",
+                    palette=[BLUE, ORANGE], ax=ax)
+        for bars in ax.containers:
+            ax.bar_label(bars, fmt="{:.2f}", padding=3, fontsize=9)
+        ax.set_title(name)
+        ax.set_xlabel("Punch type")
+        ax.set_ylabel("F1-score")
+        ax.set_ylim(0, 1.1)
+        ax.tick_params(axis="x", rotation=30)
+        ax.get_legend().remove()
+    axes[1].legend(title="Version", loc="upper left", bbox_to_anchor=(1, 1))
+    plt.suptitle("F1-score on validation, before and after the change")
+    save_figure("10_before_after.png")
+    print("Observation: both hooks improve, but Lead_jab becomes much worse.")
+    print("The orientation caused errors, but it also gave useful information.")

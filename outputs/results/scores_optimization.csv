@@ -1,0 +1,5 @@
+model,version,features,train_accuracy,validation_accuracy,train_f1,validation_f1
+knn,before,24,0.963,0.822,0.962,0.81
+knn,after,21,0.952,0.741,0.951,0.734
+random_forest,before,24,1.0,0.707,1.0,0.654
+random_forest,after,21,1.0,0.707,1.0,0.656
