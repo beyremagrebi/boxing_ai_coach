@@ -1,0 +1,10 @@
+,precision,recall,f1-score,support
+Lead_hook,0.611,0.733,0.667,30.0
+Lead_jab,0.579,0.423,0.489,26.0
+Lead_uppercut,0.938,0.968,0.952,31.0
+Rear_hook,0.867,0.448,0.591,29.0
+Rear_jab,0.615,0.828,0.706,29.0
+Rear_uppercut,0.861,0.969,0.912,32.0
+accuracy,0.74,0.74,0.74,0.74
+macro avg,0.745,0.728,0.719,177.0
+weighted avg,0.751,0.74,0.729,177.0

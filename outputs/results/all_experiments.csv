@@ -1,0 +1,6 @@
+experiment,validation_accuracy,validation_f1,test_accuracy,test_f1
+baseline (24 features),0.184,0.052,,
+knn (24 features),0.822,0.81,0.74,0.719
+random_forest (24 features),0.707,0.654,,
+"knn (no orientation, 21 features)",0.741,0.734,,
+"random_forest (no orientation, 21 features)",0.707,0.656,,

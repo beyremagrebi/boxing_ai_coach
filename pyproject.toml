@@ -18,6 +18,7 @@ preprocess = "preprocessing:main"
 train = "train:main"
 evaluate = "evaluate:main"
 optimize = "optimize:main"
+final_test = "final_test:main"
 
 [tool.poetry]
 # Our Python files are in the src folder

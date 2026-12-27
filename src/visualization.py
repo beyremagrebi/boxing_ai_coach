@@ -212,3 +212,19 @@ def plot_before_after(punch_scores):
     save_figure("10_before_after.png")
     print("Observation: both hooks improve, but Lead_jab becomes much worse.")
     print("The orientation caused errors, but it also gave useful information.")
+
+
+def plot_final_confusion_matrix(y, predictions):
+    """Graph 11: real and predicted punches on the test set."""
+    matrix = confusion_matrix(y, predictions, labels=PUNCH_NAMES)
+
+    plt.figure(figsize=(8, 6))
+    ax = sns.heatmap(matrix, annot=True, fmt="d", cmap="Blues", cbar=False,
+                     xticklabels=PUNCH_NAMES, yticklabels=PUNCH_NAMES)
+    ax.tick_params(axis="x", rotation=30)
+    plt.title("Final model (KNN): confusion matrix on the test set")
+    plt.xlabel("Predicted punch")
+    plt.ylabel("Real punch")
+    save_figure("11_final_confusion_matrix.png")
+    print("Observation: uppercuts are recognized very well. Most mistakes mix")
+    print("the two hands: Lead_jab with Rear_jab, and Rear_hook with Lead_hook.")
